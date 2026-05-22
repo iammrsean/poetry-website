@@ -11,4 +11,9 @@ const routes = [
 export default createRouter({
   history: createWebHistory(),
   routes,
+  // 路由切换时滚回顶部；浏览器前进/后退时恢复之前的位置
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition
+    return { top: 0 }
+  },
 })
