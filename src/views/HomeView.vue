@@ -35,7 +35,7 @@
           重读那些被风吹过、被雨打过的句子。
         </p>
         <div class="hero-cta">
-          <button class="btn-primary" @click="scrollToPoems">开 始 品 读</button>
+          <RouterLink :to="`/poem/${slides[current].id}`" class="btn-primary">开 始 品 读</RouterLink>
         </div>
       </div>
 
@@ -351,7 +351,8 @@ nav.top {
   padding: 14px 36px;
   background: var(--ink); color: var(--paper);
   border: none; cursor: pointer;
-  font-family: inherit; font-size: 14px; letter-spacing: 4px;
+  font-family: inherit; font-size: 14px; line-height: normal; letter-spacing: 4px;
+  text-decoration: none;
   transition: background .2s;
 }
 .btn-primary:hover { background: var(--vermilion); }

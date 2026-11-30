@@ -1,6 +1,7 @@
 [
   {
     "id": "jingye-si",
+    "audio": "audio/poems/jingye-si.m4a",
     "title": "静夜思",
     "author": "李白",
     "authorId": "li-bai",
@@ -19,6 +20,7 @@
   },
   {
     "id": "zao-fa-baidi-cheng",
+    "audio": "audio/poems/zao-fa-baidi-cheng.m4a",
     "title": "早发白帝城",
     "author": "李白",
     "authorId": "li-bai",
@@ -37,6 +39,7 @@
   },
   {
     "id": "qing-ming",
+    "audio": "audio/poems/qing-ming.m4a",
     "title": "清明",
     "author": "杜牧",
     "authorId": "du-mu",
@@ -55,6 +58,7 @@
   },
   {
     "id": "shan-xing",
+    "audio": "audio/poems/shan-xing.m4a",
     "title": "山行",
     "author": "杜牧",
     "authorId": "du-mu",
@@ -73,6 +77,7 @@
   },
   {
     "id": "mian-chao-da-hai",
+    "audio": "audio/poems/mian-chao-da-hai.m4a",
     "title": "面朝大海，春暖花开",
     "author": "海子",
     "authorId": "hai-zi",
