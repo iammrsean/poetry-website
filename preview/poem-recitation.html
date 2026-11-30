@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>诗词详情页朗读原型</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      import { createApp } from 'vue'
+      import { createMemoryHistory, createRouter } from 'vue-router'
+      import App from '../src/App.vue'
+      import siteRouter from '../src/router/index.js'
+      import '../src/style.css'
+
+      const router = createRouter({ ...siteRouter.options, history: createMemoryHistory() })
+
+      await router.replace('/poem/jingye-si')
+      createApp(App).use(router).mount('#app')
+    </script>
+  </body>
+</html>

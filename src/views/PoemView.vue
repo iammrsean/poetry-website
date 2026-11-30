@@ -10,9 +10,12 @@
     <div class="poem-stage">
       <PoemReader :lines="poem.lines" :delay="900" />
       <p class="poem-author">—— {{ poem.author }}《{{ poem.title }}》</p>
-      <button class="scroll-hint" @click="scrollToAnalysis">
-        向下探索 ↓
-      </button>
+      <div class="poem-actions">
+        <PoemRecitation v-if="poem.audio" :key="poem.id" :src="audioSource" />
+        <button type="button" class="scroll-hint" @click="scrollToAnalysis">
+          向下探索 ↓
+        </button>
+      </div>
     </div>
 
     <section ref="analysisRef" class="analysis-section">
@@ -49,6 +52,7 @@ import { computed, ref } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import SceneCanvas from '../components/SceneCanvas.vue'
 import PoemReader from '../components/PoemReader.vue'
+import PoemRecitation from '../components/PoemRecitation.vue'
 import PoetCard from '../components/PoetCard.vue'
 import poems from '../data/poems.json'
 import poets from '../data/poets.json'
@@ -57,6 +61,7 @@ const route = useRoute()
 const analysisRef = ref(null)
 
 const poem = computed(() => poems.find(p => p.id === route.params.id) || null)
+const audioSource = computed(() => poem.value?.audio && import.meta.env.BASE_URL + poem.value.audio)
 const poet = computed(() => poem.value ? poets.find(p => p.id === poem.value.authorId) : null)
 
 function scrollToAnalysis() {
@@ -122,9 +127,17 @@ function scrollToAnalysis() {
   margin: 0;
 }
 
+.poem-actions {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+}
+
 .scroll-hint {
-  margin-top: 24px;
-  padding: 10px 24px;
+  min-height: 44px;
+  padding: 8px 18px;
+  white-space: nowrap;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 24px;
   background: transparent;

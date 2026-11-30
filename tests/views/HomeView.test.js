@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { createRouter, createMemoryHistory } from 'vue-router'
 import HomeView from '../../src/views/HomeView.vue'
 
@@ -12,6 +12,25 @@ const router = createRouter({
 })
 
 describe('HomeView', () => {
+  it('opens the poem on the active carousel slide from the reading link', async () => {
+    await router.push('/')
+    const wrapper = mount(HomeView, { global: { plugins: [router] } })
+    try {
+      const readingLink = wrapper.get('.hero-cta .btn-primary')
+      expect(readingLink.attributes('href')).toBe('/poem/jingye-si')
+
+      await wrapper.get('[aria-label="第 2 首"]').trigger('click')
+      expect(readingLink.attributes('href')).toBe(wrapper.get('.scroll.active').attributes('href'))
+
+      await readingLink.trigger('click')
+      await flushPromises()
+      expect(router.currentRoute.value.fullPath).toBe('/poem/zao-fa-baidi-cheng')
+    } finally {
+      wrapper.unmount()
+      await router.push('/')
+    }
+  })
+
   it('renders poem cards', async () => {
     const wrapper = mount(HomeView, { global: { plugins: [router] } })
     await new Promise(r => setTimeout(r, 10))
